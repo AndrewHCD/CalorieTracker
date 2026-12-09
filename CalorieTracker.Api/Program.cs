@@ -19,6 +19,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // This tells ASP.NET Core: when something asks for IUserService, give it a UserService
 // "Scoped" means a new one is created for each request
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IFoodService, FoodService>();
 
 var app = builder.Build();
 
