@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using CalorieTracker.Api.Data;
+using CalorieTracker.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+
+// This tells ASP.NET Core: when something asks for IUserService, give it a UserService
+// "Scoped" means a new one is created for each request
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
 
