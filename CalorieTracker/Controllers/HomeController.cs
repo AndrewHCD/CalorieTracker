@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using CalorieTracker.Filters;
 using CalorieTracker.Models;
 
 namespace CalorieTracker.Controllers;
@@ -13,7 +14,7 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    public IActionResult Index()
+    [RequireLogin] public IActionResult Index()
     {
         return View();
     }
