@@ -20,6 +20,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // "Scoped" means a new one is created for each request
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IFoodService, FoodService>();
+builder.Services.AddScoped<IFoodLogService, FoodLogService>();
 
 var app = builder.Build();
 

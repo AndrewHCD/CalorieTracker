@@ -10,7 +10,7 @@ namespace CalorieTracker.Api.DTOs
     public class CreateFoodDto
     {
         // Which user is saving this food
-        [Required(ErrorMessage = "User id is required.")]
+        [Range(1, int.MaxValue, ErrorMessage = "A valid user id is required.")]
         public int UserId { get; set; }
 
         [Required(ErrorMessage = "Food name is required.")]
