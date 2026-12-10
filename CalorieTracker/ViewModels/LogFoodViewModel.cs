@@ -14,7 +14,7 @@ namespace CalorieTracker.ViewModels
         // Bite size: 100 = the whole serving, 50 = half
         [Range(1, 100, ErrorMessage = "Percentage eaten must be between 1 and 100.")]
         [Display(Name = "Percentage eaten")]
-        public decimal PercentageConsumed { get; set; } = 100;
+        public int PercentageConsumed { get; set; } = 100;
 
         // Optional: leave it empty to log the food as eaten right now
         [Display(Name = "When did you eat it? (optional)")]

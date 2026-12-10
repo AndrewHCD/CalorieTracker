@@ -7,5 +7,10 @@
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public int DailyCalorieGoal { get; set; }
+        public DateTime? DateOfBirth { get; set; }
+        public string? Sex { get; set; }
+        public int? HeightCm { get; set; }
+        public int? Age { get; set; }
+        public bool IsProfileComplete { get; set; }
     }
 }

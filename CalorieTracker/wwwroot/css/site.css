@@ -47,3 +47,28 @@ body {
 .progress-protein .progress-bar {
   background-color: #a8643b;
 }
+
+/* Green slider for the percentage eaten */
+.slider-green::-webkit-slider-thumb {
+  background-color: #198754;
+}
+
+.slider-green::-webkit-slider-thumb:active {
+  background-color: #157347;
+}
+
+.slider-green::-moz-range-thumb {
+  background-color: #198754;
+}
+
+.slider-green::-moz-range-thumb:active {
+  background-color: #157347;
+}
+
+.slider-green:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 0.25rem rgba(25, 135, 84, 0.35);
+}
+
+.slider-green:focus::-moz-range-thumb {
+  box-shadow: 0 0 0 1px var(--bs-body-bg), 0 0 0 0.25rem rgba(25, 135, 84, 0.35);
+}

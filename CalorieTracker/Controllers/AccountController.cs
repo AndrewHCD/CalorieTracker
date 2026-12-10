@@ -35,7 +35,7 @@ namespace CalorieTracker.Controllers
                 return View(vm);
             }
 
-            // Map ViewModel → DTO (only the fields the API needs)
+            // Map ViewModel -> DTO (only the fields the API needs)
             var dto = new RegisterUserDto
             {
                 Name = vm.Name,
@@ -136,6 +136,7 @@ namespace CalorieTracker.Controllers
         {
             HttpContext.Session.SetInt32("UserId", user.Id);
             HttpContext.Session.SetString("UserName", user.Name);
+            HttpContext.Session.SetInt32("ProfileComplete", user.IsProfileComplete ? 1 : 0);
         }
     }
 }

@@ -1,6 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-
-namespace CalorieTracker.Api.Models
+﻿namespace CalorieTracker.Api.Models
 {
     // One entry of a user eating a food
     public class FoodLog
@@ -16,7 +14,7 @@ namespace CalorieTracker.Api.Models
         public DateTime LoggedAt { get; set; }
 
         // Bite size: 100 = the whole food, 50 = half
-        [Precision(5, 2)]
-        public decimal PercentageConsumed { get; set; } = 100;
+        
+        public int PercentageConsumed { get; set; } = 100;
     }
 }

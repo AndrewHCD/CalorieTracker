@@ -45,59 +45,65 @@ namespace CalorieTracker.Controllers
         }
 
         // GET: Goals/Create (the calculator form)
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
+            // Goals are for adults only. Everyone else stays on Maintenance.
+            var profile = await _client.GetFromJsonAsync<UserDto>($"api/Users/{UserId}");
+            if (profile?.Age == null || profile.Age < 18)
+            {
+                TempData["Error"] = "Weight goals are only available for users 18 and over. You will stay on Maintenance";
+                return RedirectToAction(nameof(Index));
+            }
+
             return View(new GoalFormViewModel());
         }
 
+        
         // POST: Goals/Create
         // The form has two buttons. "mode" says which one was clicked: "calculate" or "save".
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(GoalFormViewModel vm, string mode)
         {
-            bool isMaintenance = vm.Type == GoalType.Maintenance;
-
-            // A maintenance goal has no target weight and no time period.
-            // For the other goal types both are needed.
-            if (!isMaintenance)
-            {
-                if (vm.TargetWeightLbs == null)
-                {
-                    ModelState.AddModelError(nameof(vm.TargetWeightLbs), "Target weight is required for this goal type.");
-                }
-
-                if (vm.WeeksToReach == null || vm.WeeksToReach < 1)
-                {
-                    ModelState.AddModelError(nameof(vm.WeeksToReach), "Weeks to reach the goal must be at least 1.");
-                }
-            }
-
             if (!ModelState.IsValid)
             {
-                return View(vm);
+                return View(vm); 
             }
-
-            // Map ViewModel → DTO. The enums are sent as their names, like "Deficit".
-            var dto = new CreateGoalDto
-            {
-                UserId = UserId,
-                Type = vm.Type.ToString(),
-                Sex = vm.Sex.ToString(),
-                Age = vm.Age ?? 0,
-                HeightCm = vm.HeightCm ?? 0,
-                ActivityLevel = vm.ActivityLevel.ToString(),
-                CurrentWeightLbs = vm.CurrentWeightLbs ?? 0,
-                TargetWeightLbs = isMaintenance ? (vm.CurrentWeightLbs ?? 0) : (vm.TargetWeightLbs ?? 0),
-                WeeksToReach = isMaintenance ? 0 : (vm.WeeksToReach ?? 0)
-            };
-
-            // "Save" goes to the save endpoint, "Calculate" goes to the calculator (which saves nothing)
-            bool isSave = mode == "save";
-            string url = isSave ? "api/Goals" : "api/Goals/calculate";
 
             try
             {
+                // Age, sex and height come from the user's profile, not from the form
+                var profile = await _client.GetFromJsonAsync<UserDto>($"api/Users/{UserId}");
+                if (profile?.Age == null || profile.Sex == null || profile.HeightCm == null)
+                {
+                    return RedirectToAction("Index", "Profile");
+                }
+
+                // Goals are for adults only
+                if (profile.Age < 18)
+                {
+                    TempData["Error"] = "Weight goals are only available for users 18 and over. You stay on Maintenance.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                // Map ViewModel + profile → DTO. The enums are sent as their names, like "Deficit".
+                var dto = new CreateGoalDto
+                {
+                    UserId = UserId,
+                    Type = vm.Type.ToString(),
+                    Sex = profile.Sex,
+                    Age = profile.Age.Value,
+                    HeightCm = profile.HeightCm.Value,
+                    ActivityLevel = vm.ActivityLevel.ToString(),
+                    CurrentWeightLbs = vm.CurrentWeightLbs ?? 0,
+                    TargetWeightLbs = vm.TargetWeightLbs ?? 0,
+                    WeeksToReach = vm.WeeksToReach ?? 0
+                };
+
+                // "Save" goes to the save endpoint, "Calculate" goes to the calculator (which saves nothing)
+                bool isSave = mode == "save";
+                string url = isSave ? "api/Goals" : "api/Goals/calculate";
+
                 var response = await _client.PostAsJsonAsync(url, dto);
 
                 if (response.IsSuccessStatusCode) // 201 Created (save) or 200 OK (calculate)
@@ -128,7 +134,7 @@ namespace CalorieTracker.Controllers
 
             return View(vm);
         }
-
+        
         // POST: Goals/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]

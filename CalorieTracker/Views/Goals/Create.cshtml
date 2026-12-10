@@ -2,35 +2,22 @@
 
 @{
     ViewData["Title"] = "Set a goal";
+
+    // Maintenance is the default, so it is not offered here (0 = Deficit, 1 = Bulk, 2 = Maintenance)
+    var goalTypes = Html.GetEnumSelectList<GoalType>().Where(t => t.Value != "2");
 }
 
 <div class="mx-auto" style="max-width: 500px;">
     <h1>Set a goal</h1>
     <p>Fill this in and click Calculate to see your plan. Nothing is saved until you click Save as my goal.</p>
+    <p>Your age, sex and height come from your <a asp-controller="Profile" asp-action="Index">profile</a>.</p>
 
     <form asp-action="Create">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
         <div class="mb-3">
             <label asp-for="Type" class="form-label"></label>
-            <select asp-for="Type" asp-items="Html.GetEnumSelectList<GoalType>()" class="form-select"></select>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Sex" class="form-label"></label>
-            <select asp-for="Sex" asp-items="Html.GetEnumSelectList<Sex>()" class="form-select"></select>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Age" class="form-label"></label>
-            <input asp-for="Age" class="form-control" />
-            <span asp-validation-for="Age" class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="HeightCm" class="form-label"></label>
-            <input asp-for="HeightCm" class="form-control" />
-            <span asp-validation-for="HeightCm" class="text-danger"></span>
+            <select asp-for="Type" asp-items="goalTypes" class="form-select"></select>
         </div>
 
         <div class="mb-3">
@@ -47,7 +34,6 @@
         <div class="mb-3">
             <label asp-for="TargetWeightLbs" class="form-label"></label>
             <input asp-for="TargetWeightLbs" class="form-control" />
-            <div class="form-text">Leave the target weight and the weeks empty for a Maintenance goal.</div>
             <span asp-validation-for="TargetWeightLbs" class="text-danger"></span>
         </div>
 

@@ -52,7 +52,7 @@ namespace CalorieTracker.Controllers
                 return View(vm);
             }
 
-            // Map ViewModel → DTO. A blank optional number becomes 0.
+            // Map ViewModel -> DTO. A blank optional number becomes 0.
             var dto = new CreateFoodDto
             {
                 UserId = UserId,
@@ -100,7 +100,7 @@ namespace CalorieTracker.Controllers
                 return NotFound();
             }
 
-            // Map DTO → ViewModel to fill in the form
+            // Map DTO -> ViewModel to fill in the form
             var vm = new FoodFormViewModel
             {
                 Id = food.Id,

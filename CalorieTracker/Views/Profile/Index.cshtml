@@ -1,0 +1,78 @@
+﻿@model CalorieTracker.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="mx-auto" style="max-width: 400px;">
+    <h1>Your profile</h1>
+    <p>We use these to work out your calorie goals. You only fill them in once, and you can come back any time to change them (for example if your height changes).</p>
+
+    @if (TempData["Message"] != null)
+    {
+        <p class="text-success">@TempData["Message"]</p>
+    }
+
+    <form asp-action="Index">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="DateOfBirth" class="form-label"></label>
+            <input asp-for="DateOfBirth" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" />
+            <div class="form-text">Age: <span id="ageText">@(Model.Age?.ToString() ?? "-")</span></div>
+            <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Sex" class="form-label"></label>
+            <select asp-for="Sex" asp-items="Html.GetEnumSelectList<Sex>()" class="form-select">
+                <option value="">-- Select --</option>
+            </select>
+            <span asp-validation-for="Sex" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="HeightCm" class="form-label"></label>
+            <input asp-for="HeightCm" class="form-control" />
+            <span asp-validation-for="HeightCm" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Shows the age as soon as a birthday is picked
+        // The API works out the real age when the profile is saved
+        const birthdayInput = document.getElementById('DateOfBirth');
+        const ageText = document.getElementById('ageText');
+
+        function showAge() {
+            if (!birthdayInput.value) {
+                ageText.textContent = '-';
+                return;
+            }
+
+            // The date comes as "2000-05-17", so split it into numbers
+            const parts = birthdayInput.value.split('-').map(Number);
+            const year = parts[0], month = parts[1] - 1, day = parts[2];
+
+            const today = new Date();
+            let age = today.getFullYear() - year;
+
+            // If this years birthday has not happened yet, they are a year younger
+            const hadBirthday = today.getMonth() > month || (today.getMonth() === month && today.getDate() >= day);
+            if (!hadBirthday) {
+                age--;
+            }
+
+            ageText.textContent = age;
+        }
+
+        birthdayInput.addEventListener('input', showAge);
+        showAge();
+    </script>
+}

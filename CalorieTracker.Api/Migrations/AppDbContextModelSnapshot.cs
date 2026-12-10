@@ -87,9 +87,8 @@ namespace CalorieTracker.Api.Migrations
                     b.Property<DateTime>("LoggedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal>("PercentageConsumed")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("decimal(5,2)");
+                    b.Property<int>("PercentageConsumed")
+                        .HasColumnType("int");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -216,6 +215,12 @@ namespace CalorieTracker.Api.Migrations
                     b.Property<int>("DailyCalorieGoal")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("DateOfBirth")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("HeightCm")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -224,6 +229,9 @@ namespace CalorieTracker.Api.Migrations
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("Sex")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

@@ -14,7 +14,7 @@
 
     @* Pick a day. This form uses GET because it only looks at data, it doesn't change anything. *@
     <form asp-action="Index" method="get" class="mb-3">
-        <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control d-inline w-auto" />
+        <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control d-inline w-auto" />
         <button type="submit" class="btn btn-secondary">Go</button>
         <a asp-action="Index" class="btn btn-link">Today</a>
     </form>
@@ -66,7 +66,7 @@
     }
     else
     {
-        <p>You haven't set a goal yet. <a asp-controller="Goals" asp-action="Create">Set one</a></p>
+        <p>Current goal: <strong>Maintenance</strong> (<a asp-controller="Goals" asp-action="Index">set a goal</a>)</p>
     }
 
     <table class="table">

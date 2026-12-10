@@ -18,7 +18,7 @@
 
     @* Pick a day. This form uses GET because it only looks at data, it doesn't change anything. *@
     <form asp-action="Details" asp-route-id="@Model.Group.Id" method="get" class="mb-3">
-        <input type="date" name="date" value="@dateText" class="form-control d-inline w-auto" />
+        <input type="date" name="date" value="@dateText" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control d-inline w-auto" />
         <button type="submit" class="btn btn-secondary">Go</button>
         <a asp-action="Details" asp-route-id="@Model.Group.Id" class="btn btn-link">Today</a>
     </form>

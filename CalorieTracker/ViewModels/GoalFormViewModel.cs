@@ -11,17 +11,6 @@ namespace CalorieTracker.ViewModels
         [Display(Name = "Goal type")]
         public GoalType Type { get; set; } = GoalType.Deficit;
 
-        public Sex Sex { get; set; } = Sex.Male;
-
-        [Required(ErrorMessage = "Age is required.")]
-        [Range(18, 100, ErrorMessage = "Age must be between 18 and 100.")]
-        public int? Age { get; set; }
-
-        [Required(ErrorMessage = "Height is required.")]
-        [Range(120, 230, ErrorMessage = "Height must be between 120 and 230 cm.")]
-        [Display(Name = "Height (cm)")]
-        public int? HeightCm { get; set; }
-
         [Display(Name = "Activity level")]
         public ActivityLevel ActivityLevel { get; set; } = ActivityLevel.ModeratelyActive;
 
@@ -30,11 +19,13 @@ namespace CalorieTracker.ViewModels
         [Display(Name = "Current weight (lbs)")]
         public decimal? CurrentWeightLbs { get; set; }
 
+        [Required(ErrorMessage = "Target weight is required.")]
         [Range(80, 700, ErrorMessage = "Target weight must be between 80 and 700 lbs.")]
         [Display(Name = "Target weight (lbs)")]
         public decimal? TargetWeightLbs { get; set; }
 
-        [Range(0, 104, ErrorMessage = "Weeks must be between 0 and 104.")]
+        [Required(ErrorMessage = "Weeks to reach the goal is required.")]
+        [Range(1, 104, ErrorMessage = "Weeks must be between 1 and 104.")]
         [Display(Name = "Weeks to reach it")]
         public int? WeeksToReach { get; set; }
 

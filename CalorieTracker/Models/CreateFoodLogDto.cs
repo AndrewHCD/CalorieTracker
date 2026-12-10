@@ -5,7 +5,7 @@
     {
         public int UserId { get; set; }
         public int FoodId { get; set; }
-        public decimal PercentageConsumed { get; set; }
+        public int PercentageConsumed { get; set; }
 
         // null = "now" (the API fills it in)
         public DateTime? LoggedAt { get; set; }

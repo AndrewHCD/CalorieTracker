@@ -31,6 +31,25 @@ namespace CalorieTracker.Api.Controllers
             return Ok(user); // 200 OK
         }
 
+        [HttpPut("{id}/profile")] // PUT: api/Users/5/profile
+        public async Task<ActionResult<UserDto>> UpdateProfile(int id, UpdateProfileDto dto)
+        {
+            try
+            {
+                var user = await _userService.UpdateProfileAsync(id, dto);
+                if (user == null)
+                {
+                    return NotFound(); // 404 Not Found
+                }
+
+                return Ok(user); // 200 OK (with the updated user, so the client can see the profile is complete)
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message); // 400 Bad Request (the birthday is not valid)
+            }
+        }
+
         [HttpPost("register")] // POST: api/Users/register
         public async Task<ActionResult<UserDto>> Register(RegisterUserDto dto)
         {

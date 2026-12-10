@@ -70,6 +70,30 @@ namespace CalorieTracker.Api.Services
             return MapToDto(user);
         }
 
+        public async Task<UserDto?> UpdateProfileAsync(int id, UpdateProfileDto dto)
+        {
+            var user = await _context.Users.FindAsync(id);
+            if (user == null)
+            {
+                return null;
+            }
+
+            // Business rule: the birthday must give an age between 13 and 100.
+            // A birthday in the future gives a negative age, so it fails this check too.
+            int? age = CalculateAge(dto.DateOfBirth);
+            if (age == null || age < 13 || age > 100)
+            {
+                throw new ArgumentException("Birthday must give an age between 13 and 100.");
+            }
+
+            user.DateOfBirth = dto.DateOfBirth!.Value.Date;
+            user.Sex = dto.Sex;
+            user.HeightCm = dto.HeightCm;
+
+            await _context.SaveChangesAsync();
+            return MapToDto(user);
+        }
+
         public async Task<UserDto?> GetByIdAsync(int id)
         {
             // FindAsync looks a user up by their Id
@@ -94,7 +118,27 @@ namespace CalorieTracker.Api.Services
             }
         }
 
-        // Turns a User (database version) into a UserDto (the version we send out)
+        // Works out an age in years from a birthday. The age is never stored, so it cant go out of date.
+        private static int? CalculateAge(DateTime? dateOfBirth)
+        {
+            if (dateOfBirth == null)
+            {
+                return null;
+            }
+
+            DateTime today = DateTime.Today;
+            int age = today.Year - dateOfBirth.Value.Year;
+
+            // If this year's birthday has not happened yet, they are a year younger
+            if (dateOfBirth.Value.Date > today.AddYears(-age))
+            {
+                age--;
+            }
+
+            return age;
+        }
+
+        // Turns a User (database version) into a UserDto (the version we send out).
         // We copy only the safe fields, so the PasswordHash is left behind.
         private static UserDto MapToDto(User user)
         {
@@ -102,7 +146,12 @@ namespace CalorieTracker.Api.Services
             {
                 Id = user.Id,
                 Name = user.Name,
-                DailyCalorieGoal = user.DailyCalorieGoal
+                DailyCalorieGoal = user.DailyCalorieGoal,
+                DateOfBirth = user.DateOfBirth,
+                Sex = user.Sex,
+                HeightCm = user.HeightCm,
+                Age = CalculateAge(user.DateOfBirth),
+                IsProfileComplete = user.DateOfBirth != null && user.Sex != null && user.HeightCm != null
             };
         }
     }
