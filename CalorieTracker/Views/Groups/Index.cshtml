@@ -1,0 +1,53 @@
+﻿@model IEnumerable<CalorieTracker.Models.GroupDto>
+
+@{
+    ViewData["Title"] = "Groups";
+}
+
+<div class="mx-auto" style="max-width: 900px;">
+    <h1>Groups</h1>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="text-danger">@ViewBag.Error</p>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="text-danger">@TempData["Error"]</p>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Create a group</a>
+    <a asp-action="Join" class="btn btn-secondary mb-3">Join a group</a>
+
+    @if (!Model.Any())
+    {
+        <p>You're not in any groups yet.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Group</th>
+                <th>Owner</th>
+                <th>Members</th>
+                <th>Invite code</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var group in Model)
+            {
+                <tr>
+                    <td>@group.Name</td>
+                    <td>@group.OwnerName</td>
+                    <td>@group.MemberCount</td>
+                    <td>@group.InviteCode</td>
+                    <td><a asp-action="Details" asp-route-id="@group.Id">View</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

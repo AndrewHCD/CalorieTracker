@@ -1,0 +1,27 @@
+﻿@model CalorieTracker.ViewModels.CreateGroupViewModel
+
+@{
+    ViewData["Title"] = "Create a group";
+}
+
+<div class="mx-auto" style="max-width: 400px;">
+    <h1>Create a group</h1>
+    <p>You will be the owner. You get an invite code to share with the people you want to join.</p>
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
