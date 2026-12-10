@@ -13,5 +13,8 @@
         public int OwnerId { get; set; }
         public string OwnerName { get; set; } = string.Empty;
         public int MemberCount { get; set; }
+
+        // true = this is the primary group of the user who asked
+        public bool IsPrimary { get; set; }
     }
 }

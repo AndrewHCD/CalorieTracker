@@ -9,5 +9,6 @@
         public int OwnerId { get; set; }
         public string OwnerName { get; set; } = string.Empty;
         public int MemberCount { get; set; }
+        public bool IsPrimary { get; set; }
     }
 }

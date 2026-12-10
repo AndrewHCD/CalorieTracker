@@ -208,6 +208,26 @@ namespace CalorieTracker.Controllers
             return RedirectToAction(nameof(Details), new { id, date = date?.ToString("yyyy-MM-dd") });
         }
 
+        // POST: Groups/MakePrimary/5 (the group whose members show in the dashboard menu)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> MakePrimary(int id)
+        {
+            var response = await _client.PutAsync($"api/Groups/{id}/primary?userId={UserId}", null);
+
+            if (response.StatusCode == HttpStatusCode.NotFound) // 404
+            {
+                return NotFound();
+            }
+
+            if (!response.IsSuccessStatusCode) // 403 you are not a member
+            {
+                TempData["Error"] = await response.Content.ReadAsStringAsync();
+            }
+
+            return RedirectToAction(nameof(Index)); // 204 No Content
+        }
+
         // POST: Groups/Leave/5 (a member leaves the group)
         [HttpPost]
         [ValidateAntiForgeryToken]

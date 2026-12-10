@@ -5,7 +5,41 @@
 }
 
 <div class="mx-auto" style="max-width: 900px;">
-    <h1>Dashboard</h1>
+    <h1>
+        Dashboard
+        @if (Model.GroupMembers.Any())
+        {
+            <span>(</span><span class="dropdown"><a href="#" class="dropdown-toggle text-decoration-none" data-bs-toggle="dropdown" role="button" aria-expanded="false">@Model.DashboardName</a><ul class="dropdown-menu">
+                @foreach (var member in Model.GroupMembers)
+                {
+                    <li>
+                        @if (member.UserId == Model.CurrentUserId)
+                        {
+                            <a class="dropdown-item" asp-action="Index">@member.Name (you)</a>
+                        }
+                        else
+                        {
+                            <a class="dropdown-item" asp-action="Member" asp-route-groupId="@Model.GroupId" asp-route-memberId="@member.UserId">@member.Name</a>
+                        }
+                    </li>
+                }
+            </ul></span><span>)</span>
+        }
+        else
+        {
+            <span>(@Model.DashboardName)</span>
+        }
+    </h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="text-danger">@TempData["Error"]</p>
+    }
+
+    @if (Model.IsReadOnly)
+    {
+        <p>You are looking at @Model.DashboardName's dashboard (read only). <a asp-action="Index">Back to my dashboard</a></p>
+    }
 
     @if (ViewBag.Error != null)
     {
@@ -13,10 +47,22 @@
     }
 
     @* Pick a day. This form uses GET because it only looks at data, it doesn't change anything. *@
-    <form asp-action="Index" method="get" class="mb-3">
+    <form asp-action="@(Model.IsReadOnly ? "Member" : "Index")" method="get" class="mb-3">
+        @if (Model.IsReadOnly)
+        {
+            <input type="hidden" name="groupId" value="@Model.GroupId" />
+            <input type="hidden" name="memberId" value="@Model.MemberUserId" />
+        }
         <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" max="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control d-inline w-auto" />
         <button type="submit" class="btn btn-secondary">Go</button>
-        <a asp-action="Index" class="btn btn-link">Today</a>
+        @if (Model.IsReadOnly)
+        {
+            <a asp-action="Member" asp-route-groupId="@Model.GroupId" asp-route-memberId="@Model.MemberUserId" class="btn btn-link">Today</a>
+        }
+        else
+        {
+            <a asp-action="Index" class="btn btn-link">Today</a>
+        }
     </form>
 
     <h2>@Model.Date.ToString("dddd, MMMM d, yyyy")</h2>
@@ -62,11 +108,11 @@
 
     @if (Model.ActiveGoal != null)
     {
-        <p>Current goal: <strong>@Model.ActiveGoal.Type</strong> (<a asp-controller="Goals" asp-action="Index">see goals</a>)</p>
+        <p>Current goal: <strong>@Model.ActiveGoal.Type</strong> @if (!Model.IsReadOnly) { <text>(<a asp-controller="Goals" asp-action="Index">see goals</a>)</text> }</p>
     }
     else
     {
-        <p>Current goal: <strong>Maintenance</strong> (<a asp-controller="Goals" asp-action="Index">set a goal</a>)</p>
+        <p>Current goal: <strong>Maintenance</strong> @if (!Model.IsReadOnly) { <text>(<a asp-controller="Goals" asp-action="Index">set a goal</a>)</text> }</p>
     }
 
     <table class="table">
@@ -89,7 +135,10 @@
         </tr>
     </table>
 
-    <a asp-controller="FoodLogs" asp-action="Create" class="btn btn-primary mb-4">Log a food</a>
+    @if (!Model.IsReadOnly)
+    {
+        <a asp-controller="FoodLogs" asp-action="Create" class="btn btn-primary mb-4">Log a food</a>
+    }
 
     <h2>Foods eaten</h2>
     @if (!Model.Logs.Any())
@@ -123,10 +172,10 @@
                         <td>@log.Carbs.ToString("0.##")</td>
                         <td>@log.Fats.ToString("0.##")</td>
                         <td>
-                            <form asp-controller="FoodLogs" asp-action="Delete" asp-route-id="@log.Id" method="post">
+                            @if (!Model.IsReadOnly) { <form asp-controller="FoodLogs" asp-action="Delete" asp-route-id="@log.Id" method="post">
                                 <input type="hidden" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
                                 <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                            </form>
+                            </form> }
                         </td>
                     </tr>
                 }
@@ -151,7 +200,16 @@
             @foreach (var day in Model.Week)
             {
                 <tr>
-                    <td><a asp-action="Index" asp-route-date="@day.Date.ToString("yyyy-MM-dd")">@day.Date.ToString("ddd, MMM d")</a></td>
+                    <td>
+                        @if (Model.IsReadOnly)
+                        {
+                            <a asp-action="Member" asp-route-groupId="@Model.GroupId" asp-route-memberId="@Model.MemberUserId" asp-route-date="@day.Date.ToString("yyyy-MM-dd")">@day.Date.ToString("ddd, MMM d")</a>
+                        }
+                        else
+                        {
+                            <a asp-action="Index" asp-route-date="@day.Date.ToString("yyyy-MM-dd")">@day.Date.ToString("ddd, MMM d")</a>
+                        }
+                    </td>
                     <td>@day.EntryCount</td>
                     <td>@day.TotalCalories.ToString("0.##")</td>
                     <td>@day.TotalProtein.ToString("0.##")</td>
