@@ -12,5 +12,8 @@
         public User User { get; set; } = null!;
 
         public DateTime JoinedAt { get; set; }
+
+        // true = this is the group the user picked as their primary group
+        public bool IsPrimary { get; set; }
     }
 }

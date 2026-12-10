@@ -88,6 +88,57 @@ namespace CalorieTracker.Api.Controllers
             }
         }
 
+        [HttpGet("primary")] // GET: api/Groups/primary?userId=1 (the group whose members show in the dashboard menu)
+        public async Task<ActionResult<GroupDto>> GetPrimaryGroup(int userId)
+        {
+            var group = await _groupService.GetPrimaryAsync(userId);
+            if (group == null)
+            {
+                return NotFound(); // 404 Not Found (the user is in no groups)
+            }
+
+            return Ok(group); // 200 OK
+        }
+
+        [HttpPut("{id}/primary")] // PUT: api/Groups/5/primary?userId=1
+        public async Task<IActionResult> SetPrimaryGroup(int id, int userId)
+        {
+            try
+            {
+                var result = await _groupService.SetPrimaryAsync(id, userId);
+                if (!result)
+                {
+                    return NotFound(); // 404 Not Found
+                }
+
+                return NoContent(); // 204 No Content
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message); // 403 Forbidden (not a member)
+            }
+        }
+
+        [HttpGet("{id}/members/{memberUserId}/dashboard")] // GET: api/Groups/5/members/2/dashboard?userId=1&date=2026-12-09
+        public async Task<ActionResult<MemberDashboardDto>> GetMemberDashboard(int id, int memberUserId, int userId, DateTime? date)
+        {
+            try
+            {
+                // If no date is given, use today
+                var dashboard = await _groupService.GetMemberDashboardAsync(id, memberUserId, userId, date ?? DateTime.Today);
+                if (dashboard == null)
+                {
+                    return NotFound(); // 404 Not Found (no such group, or that person is not in it)
+                }
+
+                return Ok(dashboard); // 200 OK
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, ex.Message); // 403 Forbidden (you are not a member)
+            }
+        }
+
         [HttpPost] // POST: api/Groups
         public async Task<ActionResult<GroupDto>> CreateGroup(CreateGroupDto dto)
         {

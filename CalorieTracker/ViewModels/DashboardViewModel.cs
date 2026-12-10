@@ -19,5 +19,19 @@ namespace CalorieTracker.ViewModels
 
         // The user's current goal (null = no active goal)
         public GoalDto? ActiveGoal { get; set; }
+
+        // Whose dashboard this is (the name shown next to the word Dashboard)
+        public string DashboardName { get; set; } = string.Empty;
+
+        // true when looking at another group member's dashboard: no logging, no deleting, no goal setting
+        public bool IsReadOnly { get; set; }
+
+        // The logged-in user, and when looking at someone else, the group and the member being viewed
+        public int CurrentUserId { get; set; }
+        public int? GroupId { get; set; }
+        public int? MemberUserId { get; set; }
+
+        // The names in the dropdown next to the dashboard title (the members of the primary group)
+        public List<GroupMemberDto> GroupMembers { get; set; } = new List<GroupMemberDto>();
     }
 }

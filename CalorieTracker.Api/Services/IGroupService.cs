@@ -15,6 +15,9 @@ namespace CalorieTracker.Api.Services
         Task<List<GroupMemberDto>?> GetMembersAsync(int groupId, int requestingUserId);                // null = group not found
         Task<List<MemberIntakeDto>?> GetIntakeAsync(int groupId, int requestingUserId, DateTime date); // null = group not found
         Task<bool> RemoveMemberAsync(int groupId, int memberUserId, int requestingUserId);                // false = group or member not found
+        Task<GroupDto?> GetPrimaryAsync(int userId);                                // null = the user is in no groups
+        Task<bool> SetPrimaryAsync(int groupId, int userId);                        // false = group not found
+        Task<MemberDashboardDto?> GetMemberDashboardAsync(int groupId, int memberUserId, int requestingUserId, DateTime date); // null = group or member not found
         Task<bool> DeleteAsync(int groupId, int requestingUserId);                                     // false = group not found
     }
 }
