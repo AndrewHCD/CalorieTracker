@@ -1,0 +1,75 @@
+﻿@model CalorieTracker.ViewModels.GoalsViewModel
+
+@{
+    ViewData["Title"] = "Goals";
+}
+
+<div class="mx-auto" style="max-width: 900px;">
+    <h1>Goals</h1>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="text-danger">@ViewBag.Error</p>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-4">Set a new goal</a>
+
+    <h2>Current goal</h2>
+    @if (Model.Active == null)
+    {
+        <p>You don't have an active goal yet.</p>
+    }
+    else
+    {
+        <table class="table">
+            <tr><th>Type</th><td>@Model.Active.Type</td></tr>
+            <tr><th>Start weight (lbs)</th><td>@Model.Active.StartWeightLbs.ToString("0.##")</td></tr>
+            <tr><th>Target weight (lbs)</th><td>@Model.Active.TargetWeightLbs.ToString("0.##")</td></tr>
+            <tr><th>Weeks</th><td>@(Model.Active.WeeksToReach == 0 ? "-" : Model.Active.WeeksToReach.ToString())</td></tr>
+            <tr><th>Daily calories</th><td>@Model.Active.TargetCalories</td></tr>
+            <tr><th>Daily protein (g)</th><td>@Model.Active.TargetProtein</td></tr>
+            <tr><th>Start date</th><td>@Model.Active.StartDate.ToString("MMM d, yyyy")</td></tr>
+            <tr><th>End date</th><td>@(Model.Active.WeeksToReach == 0 ? "-" : Model.Active.EndDate.ToString("MMM d, yyyy"))</td></tr>
+        </table>
+    }
+
+    <h2 class="mt-4">Goal history</h2>
+    @if (!Model.History.Any())
+    {
+        <p>No goals yet.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Weight (lbs)</th>
+                    <th>Calories</th>
+                    <th>Protein</th>
+                    <th>Started</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var goal in Model.History)
+                {
+                    <tr>
+                        <td>@goal.Type</td>
+                        <td>@goal.StartWeightLbs.ToString("0.##") to @goal.TargetWeightLbs.ToString("0.##")</td>
+                        <td>@goal.TargetCalories</td>
+                        <td>@goal.TargetProtein</td>
+                        <td>@goal.StartDate.ToString("MMM d, yyyy")</td>
+                        <td>@(goal.IsActive ? "Active" : "Ended")</td>
+                        <td>
+                            <form asp-action="Delete" asp-route-id="@goal.Id" method="post">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

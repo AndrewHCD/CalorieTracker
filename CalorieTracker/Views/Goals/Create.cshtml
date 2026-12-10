@@ -1,0 +1,82 @@
+﻿@model CalorieTracker.ViewModels.GoalFormViewModel
+
+@{
+    ViewData["Title"] = "Set a goal";
+}
+
+<div class="mx-auto" style="max-width: 500px;">
+    <h1>Set a goal</h1>
+    <p>Fill this in and click Calculate to see your plan. Nothing is saved until you click Save as my goal.</p>
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Type" class="form-label"></label>
+            <select asp-for="Type" asp-items="Html.GetEnumSelectList<GoalType>()" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Sex" class="form-label"></label>
+            <select asp-for="Sex" asp-items="Html.GetEnumSelectList<Sex>()" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label"></label>
+            <input asp-for="Age" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="HeightCm" class="form-label"></label>
+            <input asp-for="HeightCm" class="form-control" />
+            <span asp-validation-for="HeightCm" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ActivityLevel" class="form-label"></label>
+            <select asp-for="ActivityLevel" asp-items="Html.GetEnumSelectList<ActivityLevel>()" class="form-select"></select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CurrentWeightLbs" class="form-label"></label>
+            <input asp-for="CurrentWeightLbs" class="form-control" />
+            <span asp-validation-for="CurrentWeightLbs" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="TargetWeightLbs" class="form-label"></label>
+            <input asp-for="TargetWeightLbs" class="form-control" />
+            <div class="form-text">Leave the target weight and the weeks empty for a Maintenance goal.</div>
+            <span asp-validation-for="TargetWeightLbs" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="WeeksToReach" class="form-label"></label>
+            <input asp-for="WeeksToReach" class="form-control" />
+            <span asp-validation-for="WeeksToReach" class="text-danger"></span>
+        </div>
+
+        <button type="submit" name="mode" value="calculate" class="btn btn-secondary">Calculate</button>
+        <button type="submit" name="mode" value="save" class="btn btn-primary">Save as my goal</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+
+    @if (Model.Plan != null)
+    {
+        <h2 class="mt-4">Your plan</h2>
+        <table class="table">
+            <tr><th>Maintenance calories</th><td>@Model.Plan.MaintenanceCalories</td></tr>
+            <tr><th>Weekly change (lbs)</th><td>@Model.Plan.WeeklyChangeLbs.ToString("+0.##;-0.##;0")</td></tr>
+            <tr><th>Daily calorie change</th><td>@Model.Plan.DailyCalorieChange.ToString("+0;-0;0")</td></tr>
+            <tr><th>Target calories per day</th><td><strong>@Model.Plan.TargetCalories</strong></td></tr>
+            <tr><th>Target protein per day (g)</th><td><strong>@Model.Plan.TargetProtein</strong></td></tr>
+            <tr><th>Estimated finish</th><td>@Model.Plan.EstimatedEndDate.ToString("MMM d, yyyy")</td></tr>
+        </table>
+        <p>Happy with this? Click <strong>Save as my goal</strong>.</p>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

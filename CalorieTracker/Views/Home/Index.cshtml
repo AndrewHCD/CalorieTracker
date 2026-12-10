@@ -21,6 +21,15 @@
 
     <h2>@Model.Date.ToString("dddd, MMMM d, yyyy")</h2>
 
+    @if (Model.ActiveGoal != null)
+    {
+        <p>Current goal: <strong>@Model.ActiveGoal.Type</strong> (<a asp-controller="Goals" asp-action="Index">see goals</a>)</p>
+    }
+    else
+    {
+        <p>You haven't set a goal yet. <a asp-controller="Goals" asp-action="Create">Set one</a></p>
+    }
+
     <table class="table">
         <tr><th>Calories</th><td>@Model.Summary.TotalCalories.ToString("0.##")</td></tr>
         <tr><th>Protein (g)</th><td>@Model.Summary.TotalProtein.ToString("0.##")</td></tr>
@@ -30,6 +39,11 @@
         <tr><th>Sugar (g)</th><td>@Model.Summary.TotalSugar.ToString("0.##")</td></tr>
         <tr><th>Sodium (mg)</th><td>@Model.Summary.TotalSodium.ToString("0.##")</td></tr>
         <tr><th>Daily calorie goal</th><td>@Model.Summary.DailyCalorieGoal</td></tr>
+        @if (Model.ActiveGoal != null)
+        {
+            <tr><th>Protein goal (g)</th><td>@Model.ActiveGoal.TargetProtein</td></tr>
+            <tr><th>Protein remaining (g)</th><td>@((Model.ActiveGoal.TargetProtein - Model.Summary.TotalProtein).ToString("0.##"))</td></tr>
+        }
         <tr>
             <th>Calories remaining</th>
             <td class="@(Model.Summary.CaloriesRemaining < 0 ? "text-danger" : "")">@Model.Summary.CaloriesRemaining.ToString("0.##")</td>

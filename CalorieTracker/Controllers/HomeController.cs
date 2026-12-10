@@ -42,6 +42,13 @@ namespace CalorieTracker.Controllers
                 vm.Summary = summary ?? new DailySummaryDto();
                 vm.Logs = logs ?? new List<FoodLogDto>();
                 vm.Week = week ?? new List<DailySummaryDto>();
+
+                // A 404 just means "no active goal", so we check the status instead of throwing
+                var goalResponse = await _client.GetAsync($"api/Goals/active?userId={userId}");
+                if (goalResponse.IsSuccessStatusCode)
+                {
+                    vm.ActiveGoal = await goalResponse.Content.ReadFromJsonAsync<GoalDto>();
+                }
             }
             catch (HttpRequestException)
             {

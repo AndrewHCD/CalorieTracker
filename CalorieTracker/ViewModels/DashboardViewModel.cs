@@ -16,5 +16,8 @@ namespace CalorieTracker.ViewModels
 
         // The past 7 days, newest first
         public List<DailySummaryDto> Week { get; set; } = new List<DailySummaryDto>();
+
+        // The user's current goal (null = no active goal)
+        public GoalDto? ActiveGoal { get; set; }
     }
 }
