@@ -1,0 +1,20 @@
+﻿@model CalorieTracker.ViewModels.FoodFormViewModel
+
+@{
+    ViewData["Title"] = "Edit food";
+}
+
+<div class="mx-auto" style="max-width: 400px;">
+    <h1>Edit food</h1>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id">
+        <partial name="_FoodForm" />
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

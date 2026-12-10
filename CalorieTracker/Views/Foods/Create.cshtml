@@ -1,0 +1,21 @@
+﻿@model CalorieTracker.ViewModels.FoodFormViewModel
+
+@{
+    ViewData["Title"] = "Add a food";
+}
+
+<div class="mx-auto" style="max-width: 400px;">
+    <h1>Add a food</h1>
+    <p>Only the name and calories are needed. The numbers are for one serving.</p>
+
+    <form asp-action="Create">
+        <partial name="_FoodForm" />
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,63 @@
+﻿@model IEnumerable<CalorieTracker.Models.FoodDto>
+
+@{
+    ViewData["Title"] = "My foods";
+}
+
+<div class="mx-auto" style="max-width: 900px;">
+    <h1>My foods</h1>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="text-danger">@ViewBag.Error</p>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <p class="text-danger">@TempData["Error"]</p>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-3">Add a food</a>
+
+    @if (!Model.Any())
+    {
+        <p>You haven't saved any foods yet.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Name</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+                <th>Fats</th>
+                <th>Fiber</th>
+                <th>Sugar</th>
+                <th>Sodium</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var food in Model)
+            {
+                <tr>
+                    <td>@food.Name</td>
+                    <td>@food.Calories.ToString("0.##")</td>
+                    <td>@food.Protein.ToString("0.##")</td>
+                    <td>@food.Carbs.ToString("0.##")</td>
+                    <td>@food.Fats.ToString("0.##")</td>
+                    <td>@food.Fiber.ToString("0.##")</td>
+                    <td>@food.Sugar.ToString("0.##")</td>
+                    <td>@food.Sodium.ToString("0.##")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@food.Id">Edit</a> |
+                        <a asp-action="Delete" asp-route-id="@food.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+</div>

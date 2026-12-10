@@ -1,8 +1,112 @@
-﻿@{
-    ViewData["Title"] = "Home";
+﻿@model CalorieTracker.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1>Calorie Tracker</h1>
-    <p>Hello, @Context.Session.GetString("UserName"). dashboard is here</p>
+<div class="mx-auto" style="max-width: 900px;">
+    <h1>Dashboard</h1>
+
+    @if (ViewBag.Error != null)
+    {
+        <p class="text-danger">@ViewBag.Error</p>
+    }
+
+    @* Pick a day. This form uses GET because it only looks at data, it doesn't change anything. *@
+    <form asp-action="Index" method="get" class="mb-3">
+        <input type="date" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" class="form-control d-inline w-auto" />
+        <button type="submit" class="btn btn-secondary">Go</button>
+        <a asp-action="Index" class="btn btn-link">Today</a>
+    </form>
+
+    <h2>@Model.Date.ToString("dddd, MMMM d, yyyy")</h2>
+
+    <table class="table">
+        <tr><th>Calories</th><td>@Model.Summary.TotalCalories.ToString("0.##")</td></tr>
+        <tr><th>Protein (g)</th><td>@Model.Summary.TotalProtein.ToString("0.##")</td></tr>
+        <tr><th>Carbs (g)</th><td>@Model.Summary.TotalCarbs.ToString("0.##")</td></tr>
+        <tr><th>Fats (g)</th><td>@Model.Summary.TotalFats.ToString("0.##")</td></tr>
+        <tr><th>Fiber (g)</th><td>@Model.Summary.TotalFiber.ToString("0.##")</td></tr>
+        <tr><th>Sugar (g)</th><td>@Model.Summary.TotalSugar.ToString("0.##")</td></tr>
+        <tr><th>Sodium (mg)</th><td>@Model.Summary.TotalSodium.ToString("0.##")</td></tr>
+        <tr><th>Daily calorie goal</th><td>@Model.Summary.DailyCalorieGoal</td></tr>
+        <tr>
+            <th>Calories remaining</th>
+            <td class="@(Model.Summary.CaloriesRemaining < 0 ? "text-danger" : "")">@Model.Summary.CaloriesRemaining.ToString("0.##")</td>
+        </tr>
+    </table>
+
+    <a asp-controller="FoodLogs" asp-action="Create" class="btn btn-primary mb-4">Log a food</a>
+
+    <h2>Foods eaten</h2>
+    @if (!Model.Logs.Any())
+    {
+        <p>Nothing logged for this day.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Food</th>
+                    <th>% eaten</th>
+                    <th>Calories</th>
+                    <th>Protein</th>
+                    <th>Carbs</th>
+                    <th>Fats</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in Model.Logs)
+                {
+                    <tr>
+                        <td>@log.LoggedAt.ToString("h:mm tt")</td>
+                        <td>@log.FoodName</td>
+                        <td>@log.PercentageConsumed.ToString("0.##")</td>
+                        <td>@log.Calories.ToString("0.##")</td>
+                        <td>@log.Protein.ToString("0.##")</td>
+                        <td>@log.Carbs.ToString("0.##")</td>
+                        <td>@log.Fats.ToString("0.##")</td>
+                        <td>
+                            <form asp-controller="FoodLogs" asp-action="Delete" asp-route-id="@log.Id" method="post">
+                                <input type="hidden" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <h2 class="mt-4">Past week</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Foods logged</th>
+                <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+                <th>Fats</th>
+                <th>Goal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var day in Model.Week)
+            {
+                <tr>
+                    <td><a asp-action="Index" asp-route-date="@day.Date.ToString("yyyy-MM-dd")">@day.Date.ToString("ddd, MMM d")</a></td>
+                    <td>@day.EntryCount</td>
+                    <td>@day.TotalCalories.ToString("0.##")</td>
+                    <td>@day.TotalProtein.ToString("0.##")</td>
+                    <td>@day.TotalCarbs.ToString("0.##")</td>
+                    <td>@day.TotalFats.ToString("0.##")</td>
+                    <td>@day.DailyCalorieGoal</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </div>

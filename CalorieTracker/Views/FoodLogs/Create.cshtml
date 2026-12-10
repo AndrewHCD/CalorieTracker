@@ -1,0 +1,48 @@
+﻿@model CalorieTracker.ViewModels.LogFoodViewModel
+
+@{
+ViewData["Title"] = "Log a food";
+}
+
+<div class="mx-auto" style="max-width: 400px;">
+    <h1>Log a food</h1>
+
+    @if (!Model.Foods.Any())
+    {
+    <p>You have no saved foods yet. <a asp-controller="Foods" asp-action="Create">Add a food</a> first.</p>
+    }
+    else
+    {
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="FoodId" class="form-label"></label>
+            <select asp-for="FoodId" asp-items="Model.Foods" class="form-select">
+                <option value="">-- Select a food --</option>
+            </select>
+            <span asp-validation-for="FoodId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="PercentageConsumed" class="form-label"></label>
+            <input asp-for="PercentageConsumed" class="form-control" />
+            <div class="form-text">100 = the whole serving, 50 = half of it, 200 = two servings.</div>
+            <span asp-validation-for="PercentageConsumed" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LoggedAt" class="form-label"></label>
+            <input asp-for="LoggedAt" type="datetime-local" class="form-control" />
+            <span asp-validation-for="LoggedAt" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Log it</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-link">Cancel</a>
+    </form>
+    }
+</div>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+}

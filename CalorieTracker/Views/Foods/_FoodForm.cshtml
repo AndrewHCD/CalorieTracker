@@ -1,0 +1,53 @@
+﻿@model CalorieTracker.ViewModels.FoodFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Calories" class="form-label"></label>
+    <input asp-for="Calories" class="form-control" />
+    <span asp-validation-for="Calories" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Protein" class="form-label"></label>
+    <input asp-for="Protein" class="form-control" />
+    <span asp-validation-for="Protein" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Carbs" class="form-label"></label>
+    <input asp-for="Carbs" class="form-control" />
+    <span asp-validation-for="Carbs" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Fats" class="form-label"></label>
+    <input asp-for="Fats" class="form-control" />
+    <span asp-validation-for="Fats" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Fiber" class="form-label"></label>
+    <input asp-for="Fiber" class="form-control" />
+    <span asp-validation-for="Fiber" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Sugar" class="form-label"></label>
+    <input asp-for="Sugar" class="form-control" />
+    <span asp-validation-for="Sugar" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Sodium" class="form-label"></label>
+    <input asp-for="Sodium" class="form-control" />
+    <span asp-validation-for="Sodium" class="text-danger"></span>
+</div>
