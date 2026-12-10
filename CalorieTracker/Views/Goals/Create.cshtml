@@ -79,4 +79,27 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // A Maintenance goal has no target weight and no time period,
+        // so hide those two fields when Maintenance is picked.
+        // The dropdown's values are numbers (0 = Deficit, 1 = Bulk, 2 = Maintenance).
+        const typeSelect = document.getElementById('Type');
+        const changeInputs = [
+            document.getElementById('TargetWeightLbs'),
+            document.getElementById('WeeksToReach')
+        ];
+
+        function updateFields() {
+            const isMaintenance = typeSelect.value === '2';
+
+            changeInputs.forEach(function (input) {
+                // closest('.mb-3') is the box around the label, the input and its error message
+                input.closest('.mb-3').style.display = isMaintenance ? 'none' : '';
+            });
+        }
+
+        typeSelect.addEventListener('change', updateFields);
+        updateFields(); // run once when the page loads
+    </script>
 }

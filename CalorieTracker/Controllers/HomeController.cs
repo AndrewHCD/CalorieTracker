@@ -8,12 +8,11 @@ namespace CalorieTracker.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
         private readonly HttpClient _client;
 
-        public HomeController(ILogger<HomeController> logger, IHttpClientFactory httpClientFactory)
+        public HomeController(IHttpClientFactory httpClientFactory)
         {
-            _logger = logger;
+            
             _client = httpClientFactory.CreateClient("CalorieTrackerAPI");
         }
 
@@ -57,11 +56,7 @@ namespace CalorieTracker.Controllers
 
             return View(vm);
         }
-
-        public IActionResult Privacy()
-        {
-            return View();
-        }
+        
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

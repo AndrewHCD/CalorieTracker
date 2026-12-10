@@ -29,3 +29,21 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Dashboard progress bars: plain solid colours (no gradients).
+   The track is the dim version of the colour, the fill is the solid version. */
+.progress-calories {
+  background-color: rgba(255, 193, 7, 0.25);
+}
+
+.progress-calories .progress-bar {
+  background-color: #ffc107;
+}
+
+.progress-protein {
+  background-color: rgba(168, 100, 59, 0.25);
+}
+
+.progress-protein .progress-bar {
+  background-color: #a8643b;
+}

@@ -21,6 +21,45 @@
 
     <h2>@Model.Date.ToString("dddd, MMMM d, yyyy")</h2>
 
+    @{
+        // How full each bar is, as a whole number from 0 to 100.
+        // Math.Min(100, ...) is why eating over the goal just leaves the bar full.
+        int caloriePercent = 0;
+        if (Model.Summary.DailyCalorieGoal > 0)
+        {
+            caloriePercent = (int)Math.Min(100, Math.Round(Model.Summary.TotalCalories / Model.Summary.DailyCalorieGoal * 100));
+        }
+
+        int proteinPercent = 0;
+        if (Model.ActiveGoal != null && Model.ActiveGoal.TargetProtein > 0)
+        {
+            proteinPercent = (int)Math.Min(100, Math.Round(Model.Summary.TotalProtein / Model.ActiveGoal.TargetProtein * 100));
+        }
+    }
+
+    <div class="mb-3">
+        <div class="d-flex justify-content-between">
+            <span>Calories</span>
+            <span class="@(Model.Summary.CaloriesRemaining < 0 ? "text-danger" : "")">@Model.Summary.TotalCalories.ToString("0.##") / @Model.Summary.DailyCalorieGoal</span>
+        </div>
+        <div class="progress progress-calories" role="progressbar" aria-valuenow="@caloriePercent" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: @caloriePercent%"></div>
+        </div>
+    </div>
+
+    @if (Model.ActiveGoal != null)
+    {
+        <div class="mb-3">
+            <div class="d-flex justify-content-between">
+                <span>Protein (g)</span>
+                <span>@Model.Summary.TotalProtein.ToString("0.##") / @Model.ActiveGoal.TargetProtein</span>
+            </div>
+            <div class="progress progress-protein" role="progressbar" aria-valuenow="@proteinPercent" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: @proteinPercent%"></div>
+            </div>
+        </div>
+    }
+
     @if (Model.ActiveGoal != null)
     {
         <p>Current goal: <strong>@Model.ActiveGoal.Type</strong> (<a asp-controller="Goals" asp-action="Index">see goals</a>)</p>
